@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anchana Ice Cream - เมนูไอศกรีม</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Kanit:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --choc-dark: #1a0800;
+    --choc-mid: #3b1a0a;
+    --choc-warm: #5c2d0e;
+    --choc-accent: #8b4513;
+    --caramel: #c8762a;
+    --gold: #f5c842;
+    --pink: #ff4d8d;
+    --pink-light: #ff85b0;
+    --cream: #fff5e6;
+    --white: #ffffff;
+    --drip: #6b2d00;
+  }
+
+  body {
+    font-family: 'Kanit', sans-serif;
+    background: var(--choc-dark);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== CHOCOLATE DRIP TOP ===== */
+  .drip-top {
+    width: 100%;
+    height: 60px;
+    background: var(--choc-mid);
+    position: relative;
+    overflow: hidden;
+  }
+  .drip-top::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 0; right: 0;
+    height: 40px;
+    background: radial-gradient(ellipse 18px 20px at 6% 0%, var(--drip) 50%, transparent 51%),
+                radial-gradient(ellipse 14px 28px at 14% 0%, var(--drip) 50%, transparent 51%),
+                radial-gradient(ellipse 20px 16px at 22% 0%, var(--drip) 50%, transparent 51%),
+                radial-gradient(ellipse 10px 22px at 30% 0%, var(--drip) 50%, transparent 51%),
+                radial-gradient(ellipse 16px 18px at 40% 0%, var(--drip) 50%, transparent 51%),
+                radial-gradient(ellipse 12px 30px at 50% 0%, var(--drip) 50%, transparent 51%),
+                radial-gradient(ellipse 18px 14px at 58% 0%, var(--drip) 50%, transparent 51%),
+                radial-gradient(ellipse 14px 24px at 68% 0%, var(--drip) 50%, transparent 51%),
+                radial-gradient(ellipse 20px 20px at 78% 0%, var(--drip) 50%, transparent 51%),
+                radial-gradient(ellipse 10px 26px at 88% 0%, var(--drip) 50%, transparent 51%),
+                radial-gradient(ellipse 16px 16px at 96% 0%, var(--drip) 50%, transparent 51%);
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    background: linear-gradient(135deg, var(--choc-mid) 0%, var(--choc-dark) 100%);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    border-bottom: 2px solid var(--choc-warm);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo-icon {
+    width: 56px; height: 56px;
+    background: radial-gradient(circle, var(--caramel), var(--choc-warm));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 0 15px rgba(200,118,42,0.5);
+  }
+  .logo-text h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--caramel);
+    line-height: 1;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  }
+  .logo-text span {
+    font-size: 0.75rem;
+    color: var(--cream);
+    letter-spacing: 3px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--pink); }
+  .nav-links a.active { font-weight: 600; }
+
+  .btn-order-nav {
+    background: linear-gradient(135deg, var(--pink), #e0005a);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 15px rgba(255,77,141,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-order-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,77,141,0.6);
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    text-align: center;
+    padding: 50px 20px 30px;
+    background: radial-gradient(ellipse at top, var(--choc-warm) 0%, var(--choc-dark) 60%);
+    position: relative;
+  }
+  .hero::before {
+    content: '🍓 🍦 🍫 🍋 🍇 🥭 🍊 🍦 🍓';
+    position: absolute;
+    top: 10px; left: 0; right: 0;
+    font-size: 1.2rem;
+    opacity: 0.15;
+    letter-spacing: 20px;
+  }
+  .hero-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--pink);
+    margin-bottom: 4px;
+  }
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    color: var(--white);
+    margin-bottom: 6px;
+    text-shadow: 2px 4px 12px rgba(0,0,0,0.4);
+  }
+
+  /* ===== FILTER TABS ===== */
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0 30px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 10px 28px;
+    border-radius: 50px;
+    border: 2px solid var(--choc-accent);
+    background: transparent;
+    color: var(--cream);
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .filter-btn:hover { border-color: var(--pink); color: var(--pink); }
+  .filter-btn.active {
+    background: linear-gradient(135deg, var(--pink), #c8005a);
+    border-color: var(--pink);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(255,77,141,0.4);
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .shop-layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+
+  /* ===== PRODUCT GRID ===== */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .product-card {
+    background: linear-gradient(160deg, var(--choc-warm) 0%, var(--choc-mid) 100%);
+    border-radius: 14px;
+    padding: 14px 10px 12px;
+    text-align: center;
+    border: 1px solid rgba(200,118,42,0.25);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.5), 0 0 20px rgba(255,77,141,0.2);
+    border-color: var(--pink);
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top, rgba(255,255,255,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .product-img-wrap {
+    width: 90px; height: 90px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(0,0,0,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.2rem;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .product-name {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .product-price {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--pink);
+    margin-bottom: 8px;
+  }
+  .btn-add {
+    display: block;
+    width: 100%;
+    padding: 6px 0;
+    background: linear-gradient(135deg, var(--pink), #c8005a);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-add:hover { opacity: 0.9; transform: scale(1.04); }
+  .btn-add:active { transform: scale(0.97); }
+
+  /* badge */
+  .badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: var(--gold);
+    color: var(--choc-dark);
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 20px;
+  }
+
+  /* ===== SIDEBAR COMBO ===== */
+  .sidebar {}
+  .combo-card {
+    background: linear-gradient(160deg, #3b0a0a 0%, #1a0000 100%);
+    border: 2px solid var(--pink);
+    border-radius: 20px;
+    padding: 22px 18px;
+    text-align: center;
+    position: sticky; top: 100px;
+    box-shadow: 0 0 30px rgba(255,77,141,0.25);
+  }
+  .combo-card .special {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--pink);
+  }
+  .combo-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: white;
+    margin: 4px 0;
+  }
+  .combo-bowl {
+    font-size: 5rem;
+    margin: 14px 0 6px;
+    filter: drop-shadow(0 6px 14px rgba(255,77,141,0.4));
+  }
+  .combo-desc {
+    font-size: 0.82rem;
+    color: rgba(255,245,230,0.7);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .combo-only { font-size: 0.85rem; color: var(--cream); margin-bottom: 4px; }
+  .combo-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--pink);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .btn-order-combo {
+    background: linear-gradient(135deg, var(--pink), #c8005a);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 16px rgba(255,77,141,0.5);
+    transition: transform 0.2s;
+  }
+  .btn-order-combo:hover { transform: scale(1.03); }
+
+  /* ===== CART TOAST ===== */
+  #toast {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    background: linear-gradient(135deg, var(--pink), #c8005a);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(255,77,141,0.5);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    z-index: 200;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ===== CART BUTTON ===== */
+  #cart-btn {
+    position: fixed;
+    bottom: 30px; left: 30px;
+    background: linear-gradient(135deg, var(--caramel), #8b4513);
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    z-index: 200;
+    transition: transform 0.2s;
+  }
+  #cart-btn:hover { transform: scale(1.05); }
+  #cart-count {
+    background: var(--pink);
+    color: white;
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* ===== CART MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 300;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: linear-gradient(160deg, var(--choc-warm), var(--choc-mid));
+    border: 2px solid var(--caramel);
+    border-radius: 20px;
+    padding: 28px;
+    max-width: 480px; width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  }
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-close {
+    background: none; border: none; color: var(--cream);
+    font-size: 1.4rem; cursor: pointer;
+  }
+  .cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.9rem;
+  }
+  .cart-item-name { color: var(--cream); }
+  .cart-item-price { color: var(--pink); font-weight: 700; }
+  .cart-total {
+    margin-top: 14px;
+    text-align: right;
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .cart-empty { color: rgba(255,255,255,0.5); text-align: center; padding: 20px; }
+  .btn-checkout {
+    margin-top: 18px;
+    width: 100%;
+    background: linear-gradient(135deg, var(--pink), #c8005a);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 50px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-checkout:hover { opacity: 0.9; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--choc-mid);
+    border-top: 2px solid var(--choc-warm);
+    text-align: center;
+    padding: 24px;
+    font-size: 0.85rem;
+    color: rgba(255,245,230,0.5);
+  }
+  footer span { color: var(--pink); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .shop-layout { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: repeat(3, 1fr); }
+    nav { padding: 0 16px; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h2 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- DRIP TOP -->
+<div class="drip-top"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🍦</div>
+    <div class="logo-text">
+      <h1>Anchana</h1>
+      <span>--- Ice Cream ---</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">หน้าหลัก</a></li>
+    <li><a href="#" class="active">เมนู</a></li>
+    <li><a href="#">เรื่องราวของเรา</a></li>
+    <li><a href="#">สั่งพิเศษ</a></li>
+    <li><a href="#">ออเดอร์</a></li>
+    <li><a href="#">ติดต่อ</a></li>
+  </ul>
+  <button class="btn-order-nav" onclick="openCart()">🛒 สั่งเลย</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-subtitle">Our Ice Cream</div>
+  <h2>เมนูไอศกรีม</h2>
+</div>
+
+<!-- FILTER TABS -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterProducts('all', this)">ทั้งหมด</button>
+  <button class="filter-btn" onclick="filterProducts('icecream', this)">ไอศกรีม</button>
+  <button class="filter-btn" onclick="filterProducts('sundae', this)">ซันเดย์</button>
+  <button class="filter-btn" onclick="filterProducts('waffle', this)">วาฟเฟิล</button>
+  <button class="filter-btn" onclick="filterProducts('milkshake', this)">มิลค์เชค</button>
+</div>
+
+<!-- SHOP LAYOUT -->
+<div class="shop-layout">
+  <div class="main-content">
+
+    <!-- PREMIUM ICE CREAM -->
+    <div class="section-title" data-section="icecream">🍨 Premium Ice Cream</div>
+    <div class="product-grid" id="grid-icecream">
+      <!-- filled by JS -->
+    </div>
+
+    <!-- SIGNATURE SUNDAES -->
+    <div class="section-title" data-section="sundae">🍧 Signature Sundaes</div>
+    <div class="product-grid" id="grid-sundae"></div>
+
+    <!-- WAFFLES -->
+    <div class="section-title" data-section="waffle">🧇 Crispy Waffles</div>
+    <div class="product-grid" id="grid-waffle"></div>
+
+    <!-- MILKSHAKES -->
+    <div class="section-title" data-section="milkshake">🥤 Milkshakes</div>
+    <div class="product-grid" id="grid-milkshake"></div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="combo-card">
+      <div class="special">Special</div>
+      <h3>Combo</h3>
+      <div class="combo-bowl">🍨</div>
+      <div class="combo-desc">ไอศกรีม 3 ลูก + ซันเดย์ + มิลค์เชค<br>เลือกรสได้ตามใจชอบ</div>
+      <div class="combo-only">Only</div>
+      <div class="combo-price">฿199</div>
+      <button class="btn-order-combo" onclick="addToCart('Special Combo', 199)">🛒 สั่งเดี๋ยวนี้</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">✅ เพิ่มลงตะกร้าแล้ว!</div>
+
+<!-- CART BUTTON -->
+<button id="cart-btn" onclick="openCart()">
+  🛒 ตะกร้า
+  <span id="cart-count">0</span>
+</button>
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal" onclick="closeCartOutside(event)">
+  <div class="modal">
+    <h3>
+      🛒 ตะกร้าสินค้า
+      <button class="modal-close" onclick="closeCart()">✕</button>
+    </h3>
+    <div id="cart-items-list"></div>
+    <div class="cart-total" id="cart-total-display"></div>
+    <button class="btn-checkout" onclick="checkout()">ชำระเงิน →</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <span>Anchana Ice Cream</span> · ทุกรสชาติ ทุกความสุข · Made with ❤️ in Thailand</p>
+</footer>
+
+<script>
+const products = {
+  icecream: [
+    { name: 'ทุเรียน หมอนทอง', price: 89, emoji: '🟡', badge: 'ขายดี' },
+    { name: 'สตรอว์เบอร์รี่', price: 59, emoji: '🍓', badge: '' },
+    { name: 'มะม่วงน้ำดอกไม้', price: 79, emoji: '🥭', badge: 'ใหม่' },
+    { name: 'ส้มแมนดาริน', price: 59, emoji: '🍊', badge: '' },
+    { name: 'องุ่นมัสแคท', price: 79, emoji: '🍇', badge: '' },
+    { name: 'ช็อคโกแลต', price: 79, emoji: '🍫', badge: 'ยอดนิยม' },
+    { name: 'วนิลา', price: 59, emoji: '🤍', badge: '' },
+    { name: 'ชาเขียวมัทฉะ', price: 79, emoji: '🍵', badge: '' },
+    { name: 'บลูเบอร์รี่', price: 79, emoji: '🫐', badge: '' },
+    { name: 'มะพร้าวอ่อน', price: 69, emoji: '🥥', badge: '' },
+  ],
+  sundae: [
+    { name: 'สตรอว์เบอร์รี่ ซันเดย์', price: 79, emoji: '🍓', badge: '' },
+    { name: 'ช็อคโกแลต ซันเดย์', price: 79, emoji: '🍫', badge: 'ยอดนิยม' },
+    { name: 'วนิลา ซันเดย์', price: 79, emoji: '🍦', badge: '' },
+    { name: 'มะม่วง ซันเดย์', price: 99, emoji: '🥭', badge: 'ใหม่' },
+    { name: 'ทุเรียน ซันเดย์', price: 109, emoji: '🟡', badge: 'พรีเมี่ยม' },
+  ],
+  waffle: [
+    { name: 'วาฟเฟิลกรอบ + ไอศกรีม', price: 99, emoji: '🧇', badge: '' },
+    { name: 'วาฟเฟิลช็อค + สตรอว์เบอร์รี่', price: 109, emoji: '🍫', badge: 'ขายดี' },
+    { name: 'วาฟเฟิลมัทฉะ + วนิลา', price: 109, emoji: '🍵', badge: '' },
+    { name: 'วาฟเฟิลเมเปิล + ทุเรียน', price: 119, emoji: '🍁', badge: 'ใหม่' },
+  ],
+  milkshake: [
+    { name: 'มิลค์เชคสตรอว์เบอร์รี่', price: 79, emoji: '🍓', badge: '' },
+    { name: 'มิลค์เชคช็อคโกแลต', price: 79, emoji: '🍫', badge: 'ขายดี' },
+    { name: 'มิลค์เชควนิลา', price: 69, emoji: '🍦', badge: '' },
+    { name: 'มิลค์เชคมะม่วง', price: 79, emoji: '🥭', badge: 'ใหม่' },
+    { name: 'มิลค์เชคทุเรียน', price: 89, emoji: '🟡', badge: 'พิเศษ' },
+  ]
+};
+
+let cart = [];
+
+function renderGrid(category) {
+  const grid = document.getElementById('grid-' + category);
+  if (!grid) return;
+  grid.innerHTML = products[category].map(p => `
+    <div class="product-card" data-cat="${category}">
+      ${p.badge ? `<div class="badge">${p.badge}</div>` : ''}
+      <div class="product-img-wrap">${p.emoji}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-price">฿${p.price}</div>
+      <button class="btn-add" onclick="addToCart('${p.name}', ${p.price})">+ เพิ่มลงตะกร้า</button>
+    </div>
+  `).join('');
+}
+
+Object.keys(products).forEach(renderGrid);
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const sections = ['icecream', 'sundae', 'waffle', 'milkshake'];
+  sections.forEach(s => {
+    const grid = document.getElementById('grid-' + s);
+    const title = document.querySelector('[data-section="' + s + '"]');
+    const show = cat === 'all' || cat === s;
+    grid.style.display = show ? 'grid' : 'none';
+    if (title) title.style.display = show ? 'block' : 'none';
+  });
+}
+
+function addToCart(name, price) {
+  const existing = cart.find(i => i.name === name);
+  if (existing) { existing.qty++; }
+  else { cart.push({ name, price, qty: 1 }); }
+  updateCartCount();
+  showToast();
+}
+
+function updateCartCount() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cart-count').textContent = total;
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function openCart() {
+  const list = document.getElementById('cart-items-list');
+  const totalEl = document.getElementById('cart-total-display');
+  if (cart.length === 0) {
+    list.innerHTML = '<div class="cart-empty">ตะกร้าว่างเปล่า 🍦</div>';
+    totalEl.textContent = '';
+  } else {
+    list.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <span class="cart-item-name">${i.name} × ${i.qty}</span>
+        <span class="cart-item-price">฿${i.price * i.qty}</span>
+      </div>
+    `).join('');
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    totalEl.textContent = `รวมทั้งหมด: ฿${total}`;
+  }
+  document.getElementById('cartModal').classList.add('open');
+}
+
+function closeCart() {
+  document.getElementById('cartModal').classList.remove('open');
+}
+
+function closeCartOutside(e) {
+  if (e.target.id === 'cartModal') closeCart();
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  alert(`✅ ขอบคุณสำหรับออเดอร์!\nยอดรวม: ฿${total}\nเราจะจัดส่งให้เร็วที่สุด 🍦`);
+  cart = [];
+  updateCartCount();
+  closeCart();
+}
+</script>
+</body>
+</html>
